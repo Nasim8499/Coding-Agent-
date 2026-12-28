@@ -1,31 +1,32 @@
 # Coarena AI Studio
 
-A responsive AI coding-agent and live repository studio foundation.
+React/Vite/Express AI coding-agent workspace foundation with a local MCP bridge for Gemini CLI.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+## Gemini MCP connection
+
+A repository-level MCP configuration is provided at `.gemini/settings.json`. Follow [docs/MCP_LIVE_WORKSPACE.md](docs/MCP_LIVE_WORKSPACE.md) to install dependencies, connect Gemini CLI, inspect the workspace, edit files in-place and launch the live development preview.
+
+The MCP server exposes scoped tools for workspace status, file listing/reading/writing, preview startup and supported project checks. It intentionally does not expose arbitrary shell execution or secret-file access.
 
 ## Product direction
 
-- Clean, white, responsive workspace for phone, tablet, and desktop.
-- Collapsible project/repository navigation and persistent agent prompt.
-- Coarena as the sole model provider, with multiple server-managed API keys, health checks, streaming, quota-aware rotation, and failover.
-- Multi-file coding agent with task checkpoints, diffs, file-tree synchronization, and resumable sessions.
-- Isolated project runtime with preview, console, build output, and visual inspection.
-- GitHub repository, branch, commit, pull-request, and merge workflows.
-- Optional Vercel, Netlify, and Cloudflare Pages deployment adapters.
+- Clean, responsive AI coding workspace.
+- Coarena model-provider adapter, using official provider documentation only.
+- Multi-file coding agent with diffs, checkpoints and resumable sessions.
+- MCP server registry, tool discovery, approval controls and execution logs.
+- GitHub repository/branch/commit/PR workflows.
+- Isolated project runtime, console and live preview.
+- Optional deployment adapters for supported providers.
 
-## Important integration requirements
+## Security and integration status
 
-This repository was empty when inspected. No existing application, framework, tests, or connected-project configuration was available to preserve or extend.
+Keep provider and deployment secrets server-side. Never commit API keys or OAuth tokens. Execute untrusted generated code only in an isolated runtime. Require confirmation for destructive Git operations.
 
-Do not claim that provider, GitHub OAuth, project runtime, or deployment integrations are live until they have been implemented with valid credentials and verified against their real APIs. Coarena's API base URL, authentication scheme, streaming protocol, supported model identifiers, and rate limits must be taken from its official documentation; do not invent endpoints or model names.
-
-## Security requirements
-
-- Store provider and deployment secrets only in encrypted server-side secret storage.
-- Never persist raw API keys in browser storage, source files, logs, or Git history.
-- Use short-lived scoped credentials and explicit repository permissions.
-- Execute generated or imported code only in an isolated sandbox, never in the application origin.
-- Require confirmation for destructive Git operations and protected-branch merges.
-
-## Delivery status
-
-This commit establishes the product specification and implementation guardrails only. It is not a completed coding agent, and no live integrations or deployments are claimed. Next implementation stage: establish the application framework and backend, then implement and test each integration against real credentials and documented APIs.
+The MCP workspace bridge is included as source/configuration; it becomes usable after `npm install` and connecting Gemini CLI. This does not by itself verify a Gemini connection, Coarena credentials, GitHub OAuth, a running preview or a deployment. Verify each against the real environment before claiming it is live.
