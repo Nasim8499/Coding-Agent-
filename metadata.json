@@ -1,0 +1,6 @@
+{
+  "name": "Build Studio — AI Coding Agent & Live Repository Workspace",
+  "description": "An ultra-clean, white-themed AI coding agent and live repository studio with visual DOM inspection, multi-file diffs, real-time GitHub operations, and cloud deployments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
